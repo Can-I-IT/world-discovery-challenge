@@ -1,0 +1,73 @@
+.world-map {
+  width: 100%;
+  max-width: 800px;
+  margin: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  background: #f5f5f5;
+  padding: 1rem;
+  position: relative;
+}
+
+/* 🟢 Animate newly discovered countries */
+.highlight path {
+  animation: glow 1.2s ease-out;
+}
+
+.discovery-popup {
+  position: absolute;
+  left: 50%;
+  bottom: 15%;
+  transform: translateX(-50%);
+  background: rgba(76, 175, 80, 0.9);
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  animation: floatUp 1.5s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -10px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -25px);
+  }
+}
+
+@keyframes glow {
+  0% {
+    filter: drop-shadow(0 0 0px #00ff66);
+    transform: scale(1);
+  }
+  25% {
+    filter: drop-shadow(0 0 8px #00ff66);
+    transform: scale(1.02);
+  }
+  50% {
+    filter: drop-shadow(0 0 16px #00ff66);
+    transform: scale(1.03);
+  }
+  100% {
+    filter: drop-shadow(0 0 0px #00ff66);
+    transform: scale(1);
+  }
+}
+
+/* Optional subtle transition for normal fills */
+path {
+  transition: fill 0.8s ease, filter 0.3s ease;
+}

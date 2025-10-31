@@ -1,0 +1,144 @@
+.wordguess-container {
+  text-align: center;
+  padding: 1rem;
+  max-width: 600px;
+  margin: auto;
+}
+
+.flag-img {
+  margin: 1rem 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.answer-box {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+
+.slot {
+  width: 40px;
+  height: 50px;
+  border: 2px solid #aaa;
+  border-radius: 6px;
+  font-size: 1.4rem;
+  line-height: 50px;
+  background: #f9f9f9;
+  transition: 0.2s;
+}
+
+.slot.filled {
+  background: #333;
+  color: #fff;
+  border-color: #333;
+}
+
+.slot.locked {
+  background: #1976d2;
+  color: #fff;
+  border-color: #0d47a1;
+}
+
+.letters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.letters-grid button {
+  padding: 0.7rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #444;
+  color: #fff;
+  transition: 0.2s;
+}
+
+.letters-grid button:hover:not(:disabled) {
+  background: #666;
+}
+
+.letters-grid button.used {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.controls button {
+  margin: 0.3rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  border: none;
+  background: #222;
+  color: #fff;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: #444;
+}
+
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.feedback {
+  font-size: 1.2rem;
+  margin-top: 0.8rem;
+  min-height: 1.5rem;
+}
+
+.feedback.correct {
+  color: #2ecc71;
+  animation: pulse 0.3s;
+}
+
+.feedback.wrong {
+  color: #e74c3c;
+  animation: shake 0.3s;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.feedback.warning {
+  color: #ff9800;
+  font-weight: 600;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  to { transform: scale(1); }
+}
+
+.quit-btn {
+  margin-top: 1.5rem;
+  background: #d33;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.quit-btn:hover {
+  background: #b22;
+}
